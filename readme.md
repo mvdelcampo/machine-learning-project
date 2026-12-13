@@ -3,7 +3,7 @@
 </p>
 
 
-<h1 align="center"><b>Initial Assignment - Machine Learning</b></h1>
+<h1 align="center"><b>Final Assignment - Machine Learning</b></h1>
 <h2 align="center">M2026-27 - Master in Data Science and Artificial Intelligence</h2>
 
 | Full name | CUNEF email |
