@@ -143,7 +143,7 @@ How we got there:
 1. **Baseline.** The default logistic regression beats chance, but with threshold 0.5 it almost never predicts "resistant" (recall 0.02).
 2. **Variables.** Adding patient variables (`set_2`) did not improve any model, so we kept `set_1`.
 3. **Imbalance.** Class weights raised recall from 0.02 to 0.69 without losing AP, so we used them. We discarded SMOTE because our features are one-hot.
-4. **Tuning.** Grid search for logistic regression and random search for the other two, always on the same folds.
+4. **Tuning.** Grid search for logistic regression and random search for the other two, always on the same folds. The tuning was then repeated with Optuna, which performs Bayesian optimization, to verify whether performance was limited by the data rather than by the hyperparameter search. We did not identify any configuration that improved on the original results, so the initial configuration was retained as the simplest model with equivalent performance. 
 
 **Final model:** logistic regression, `set_1`, balanced class weights, C = 0.1. The three tuned models are practically tied, and the differences are smaller than the variation between folds, so we chose the simplest one, which is also the easiest to interpret.
 
